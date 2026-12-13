@@ -43,9 +43,9 @@
 \node[main=cBox, text width=7.2cm] (L2) at (0,-4.85)
  {\textbf{Layer 2 -- Scenario compatibility}\\
   {\scriptsize $\overline{\chi}_H$: ensemble mismatch to $S_H$ in historical-uncertainty units; selects realization $r^\star$}};
-\node[main=cBox, text width=6.8cm] (L3) at (0,-6.95)
+\node[main=cBox, text width=7.0cm] (L3) at (0,-6.95)
  {\textbf{Layer 3 -- Scenario-constrained projection}\\
-  {\scriptsize $Q^\star_\theta$: min-KL reweighting of $\widehat P^{(r^\star)}_\theta$ onto the $\tau$-set of $S_H$; feasibility gate, KL and $\mathrm{nESS}$ reported}};
+  {\scriptsize $Q^\star_\theta$: min-KL reweighting of $\widehat P^{(r^\star)}_\theta$ into $\mathcal{U}_{\mathrm{attr}}(S_H;\tau)$; feasibility gate, KL and $\mathrm{nESS}$ reported}};
 % ================= step 5: admissible set =================
 \node[main=cOK, text width=6.4cm] (adm) at (0,-9.25)
  {\textbf{Admissible set} $\Theta_{\mathrm{adm}}(S_H)$: all three gates passed\\
@@ -54,7 +54,7 @@
 \node[main=cBox, text width=7.0cm] (bud) at (0,-11.6)
  {\textbf{Post-admission budget rule}\\
   {\scriptsize $\theta^\dagger=\arg\min_{\theta\in\Theta_{\mathrm{adm}}}D(\theta,S_H)$ with $D=d_{\Aset}(Q^\star_\theta,S_H)$;\;
-   $\rho_\gamma=D(\theta^\dagger,S_H)/B_\gamma(H)$;\; portfolio: $\max_{S_H}\rho_\gamma\le 1$}};
+   $\rho_\gamma=D(\theta^\dagger,S_H)/B_\gamma(H)$}};
 \node[pill=cOK] (dep) at (-2.55,-13.85)
  {\textbf{Deploy} $\theta^\dagger(S_H)$ with $Q^\star_{\theta^\dagger}$\\ {\scriptsize projected population enters the simulator}};
 \node[pill=cDef] (def) at (2.55,-13.85)
@@ -72,12 +72,12 @@
 \node[anchor=north west, align=left, text width=4.6cm, font=\scriptsize] at ($(cNW)+(3.85,-0.62)$)
  {\textbf{Witness}\\ admission outcome; $Q^\star_\theta$; $(T_1,R_2,R_3)$ and $\mathrm{nESS}$; residual $D(\theta,S_H)$};
 \node[anchor=north west, align=left, text width=3.6cm, font=\scriptsize] at ($(cNW)+(8.7,-0.62)$)
- {\textbf{Checkable properties}\\ $Q^\star_\theta\ll\widehat P^{(r^\star)}_\theta$; audited-marginal bound (Cor.~1); if deployed, $\rho_\gamma\le 1$; prior-relative displacement via nESS (Prop.~2)};
+ {\textbf{Checkable properties}\\ $Q^\star_\theta\ll\widehat P^{(r^\star)}_\theta$; audited-marginal bound (Prop.~3); if deployed, $\rho_\gamma\le 1$; prior-relative displacement via nESS (Prop.~2)};
 % ================= reject bins =================
 \node[rej=cL1] (r1) at (6.9,-2.75)
  {\textbf{Rejected by Layer 1}\\ invalid joint structure};
 \node[rej=cL2] (r2) at (6.9,-4.85)
- {\textbf{Rejected by Layer 2}\\ scenario abnormal for this prior};
+ {\textbf{Rejected by Layer 2}\\ mismatch beyond historical uncertainty};
 \node[rej=cL3] (r3) at (6.9,-6.95)
  {\textbf{Rejected by Layer 3}\\ no feasible projection on the realization's support};
 % ================= funnel background =================

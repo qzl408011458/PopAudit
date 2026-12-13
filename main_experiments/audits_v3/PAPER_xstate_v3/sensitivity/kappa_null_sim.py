@@ -1,4 +1,5 @@
-"""Null reference for the Layer-2 gate kappa_2 (Section 6.4, Supplementary S3.6).
+"""Independent-normal null for the Layer-2 gate kappa_2 (Supplementary S3.6; Monte Carlo check, the exact values
+of both nulls are in PAPER_xstate_v3/graded_scores/layer2_null_by_scenario.csv).
 
 Under the null every standardized residual z_{a,c} of Eq. (attribute-wise-chi) is an
 independent standard normal, so chi_H = sum_a (1/(2|C_a|)) sum_c z_{a,c}^2 has mean |A|/2.

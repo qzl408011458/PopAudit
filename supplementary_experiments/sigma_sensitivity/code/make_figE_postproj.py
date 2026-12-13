@@ -23,12 +23,12 @@ e=pd.DataFrame(rows).sort_values("d_A").reset_index(drop=True)
 e.to_csv(FIG/"tables"/"tableE_decision_dA.csv",index=False)
 print(e[["cell","d_A_pre","d_A_rstar_pre","d_A","R_2_MA"]].round(4).to_string(index=False))
 # ---- scenario budget table (post-projection) ----
-vH=pd.read_csv(V3/"exp_ii_vH.csv").set_index("year")["v_H"]
+vH=pd.read_csv(V3/"exp_ii_vS.csv").set_index(["state","year"])["v_H"]   # (2026-11-30: scenario-local v(H), see build_vS_v3.py); was exp_ii_vH.csv keyed by year. Shadow copy only; analyze.py computes each variant's own v(H)
 out=[]
 for y in (2018,2021,2024):
     for st in ("CA","OH","TX"):
         g=e[(e.state==st)&(e.year==y)].sort_values("d_A")
-        H=y-2013; vh=float(vH[y])
+        H=y-2013; vh=float(vH[(st,y)])
         if len(g)==0: out.append({"state":st,"year":y,"H":H,"n_adm":0,"v_H":vh}); continue
         D=float(g.d_A.iloc[0]); th=g.model.iloc[0]
         gmin=0.0 if D<=B0 else ((D/B0-1)/vh if vh>0 else np.inf)

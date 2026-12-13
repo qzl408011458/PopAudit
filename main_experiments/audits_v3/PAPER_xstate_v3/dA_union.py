@@ -1,6 +1,6 @@
 """Shared helper for the post-projection residual D = d_A(Q*, S_H)  (FIX 3, 2026-11-24).
 
-Definition (paper Eq. marginal-aggregate, Cor. 1):
+Definition (paper Eq. marginal-aggregate, Prop. 3):
     d_A(Q*, S_H) = 0.5 * sum_{a in A} sum_{c in C_a} | m_{a,c}(Q*) - m*_{a,c}(S_H) |
 where C_a is the UNION of the categories carried by the Layer-3 projected population Q*
 and the categories of the PWGTP-weighted scenario reference.  A category that the reference

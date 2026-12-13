@@ -9,9 +9,18 @@ projected population Q* (layer3_paperW_*/projected_weights) and of the scenario 
 (zero target outside the reference) with the shared production helper
 audits_v3/PAPER_xstate_v3/dA_union.py (check=True: its reference-category part must equal
 0.5*sum projected_abs_err_mean of layer3_target_summary.csv).  The pre-fix quantity is kept
-as D_ref.  v(H) is rounded to 4 decimals before gamma_min, as in production
-(rebuild_lever_data.py -> exp_ii_vH.csv -> make_figE_postproj.py).  The base variant is
-checked against the production certificate and tableE_decision_dA.csv.
+as D_ref.  The base variant is checked against the production certificate and tableE_decision_dA.csv.
+
+(2026-11-30: scenario-local v(H), see build_vS_v3.py)  v(H) is no longer the portfolio mean by year
+(mean ||sigma(H)||_2 over the variant's cases relative to 2018, rounded to 4 decimals, as in the old
+exp_ii_vH.csv).  Each variant now uses its OWN scenario-local value
+    v(H) = ||sigma(H)||_2 / ||sigma(H0)||_2 - 1,  H0 = 5,
+with sigma(H) the variant's logged Layer-2 scale of the scenario and sigma(H0) Eq. (sigma-scale) of the
+SAME variant (its floor, mu, lambda, beta and estimation window) re-evaluated at H0, unrounded as in
+production exp_ii_vS.csv.  For the window variant the logged historical_mean_delta/sd_delta columns hold
+the 2009-2013 values, so drift/volatility are recomputed from historical_values over the variant's window;
+Eq. (sigma-scale) at the scenario's own H must reproduce the logged sigma (asserted).  The base variant
+is checked against exp_ii_vS.csv.
 """
 import sys, json
 from pathlib import Path
@@ -28,6 +37,41 @@ OUT = HERE / "results"; OUT.mkdir(exist_ok=True)
 cert0 = pd.read_csv(Path(SRC) / "PAPER_xstate_v3/xstate_certificate_all.csv")
 tabE0 = pd.read_csv(Path(SRC) / "PAPER_xstate_v3/figures/tables/tableE_decision_dA.csv")
 WFH = "Commute_Mode==Worked_at_home"
+H0 = 5.0                                                    # reference horizon of B0 (build_vS_v3.py)
+vS0 = pd.read_csv(Path(SRC) / "PAPER_xstate_v3/exp_ii_vS.csv")
+
+
+def eq13(sig, H, p, y0=None):
+    """(2026-11-30: scenario-local v(H), see build_vS_v3.py) Eq. (sigma-scale) of variant p at horizon H,
+    drift/volatility from the logged historical values restricted to years >= y0 (None: logged columns)."""
+    if y0 is None:
+        md, sd = sig.historical_mean_delta.to_numpy(float), sig.historical_sd_delta.to_numpy(float)
+    else:
+        md, sd = [], []
+        for ys, vs in zip(sig.historical_years, sig.historical_values):
+            yy = np.array([int(a) for a in str(ys).split("|")]); vv = np.array([float(a) for a in str(vs).split("|")])
+            k = yy >= y0; d = np.diff(vv[k]) / np.diff(yy[k])
+            md.append(d.mean()); sd.append(d.std(ddof=1))
+        md, sd = np.array(md), np.array(sd)
+    raw = p["mu"] * H * np.abs(md) + p["lam"] * np.sqrt(H) * sd + p["beta"] * sig.historical_sampling_se.to_numpy(float)
+    return np.maximum(p["floor"], raw)
+
+
+def v_scenario(v, st, y, models):
+    """(2026-11-30: scenario-local v(H), see build_vS_v3.py) v(H) of scenario (st, y) under variant v."""
+    p = VARIANTS[v]
+    sigs = [pd.read_csv(vdir(v) / f"layer2_{m}_{st}_{y}" / "layer2_historical_sigma_summary.csv") for m in models]
+    ref = sigs[0]
+    for s_ in sigs[1:]:                                      # sigma is prior-independent within a scenario
+        assert list(s_.target) == list(ref.target) and np.allclose(s_.sigma, ref.sigma, rtol=0, atol=1e-12), (v, st, y)
+    H = float(ref.historical_projection_horizon.iloc[0])
+    assert H == (p["H"] if p["H"] is not None else int(y) - 2013), (v, st, y, H)
+    assert np.allclose(ref.historical_sigma_floor, p["floor"]) and np.allclose(ref.historical_drift_scale, p["mu"]) \
+        and np.allclose(ref.historical_vol_scale, p["lam"]) and np.allclose(ref.historical_sampling_scale, p["beta"]), (v, st, y)
+    y0 = p.get("y0")
+    err = float(np.abs(eq13(ref, H, p, y0) - ref.sigma.to_numpy(float)).max())
+    assert err < 1e-10, (v, st, y, "Eq. 13 at H does not reproduce the logged sigma", err)
+    return float(np.sqrt((ref.sigma ** 2).sum()) / np.sqrt((eq13(ref, H0, p, y0) ** 2).sum()) - 1.0)
 
 
 def run_variant(v):
@@ -56,20 +100,23 @@ def run_variant(v):
                          sigma_norm=float(np.sqrt((sig.sigma ** 2).sum())),
                          at_floor=int((sig.sigma <= VARIANTS[v]["floor"] + 1e-15).sum()), n_comp=len(sig)))
     df = pd.DataFrame(rows)
-    msn = df.drop_duplicates(["state", "model", "year"]).groupby("year").sigma_norm.mean()
-    vH = (msn / msn[2018] - 1.0).round(4).to_dict()          # production rounding (exp_ii_vH.csv)
+    # (2026-11-30: scenario-local v(H), see build_vS_v3.py); was the year-level portfolio mean
+    # vH = (msn / msn[2018] - 1).round(4) with msn = mean sigma_norm over the variant's cases by year
+    vS = {(st, y): v_scenario(v, st, y, list(df[(df.state == st) & (df.year == y)].model))
+          for y in (2018, 2021, 2024) for st in ("CA", "OH", "TX")}
     sc = []
     for y in (2018, 2021, 2024):
         for st in ("CA", "OH", "TX"):
             g = df[(df.state == st) & (df.year == y) & df.VALID].sort_values("D")
-            r = dict(variant=v, state=st, year=y, n_adm=len(g), v_H=vH[y],
+            vh = vS[(st, y)]
+            r = dict(variant=v, state=st, year=y, n_adm=len(g), v_H=vh,
                      admitted=";".join(g.model))
             if len(g):
                 Dd = float(g.D.iloc[0])
                 r.update(wfh_target=float(g.wfh_target.iloc[0]), wfh_proj=float(g.wfh_proj.iloc[0]))
                 r.update(theta_dagger=g.model.iloc[0], D_dagger=Dd, D_dagger_ref=float(g.D_ref.iloc[0]),
                          decision="Deploy" if Dd <= B0 else "Defer",
-                         gamma_min=0.0 if Dd <= B0 else ((Dd / B0 - 1) / vH[y] if vH[y] > 0 else np.inf),
+                         gamma_min=0.0 if Dd <= B0 else ((Dd / B0 - 1) / vh if vh > 0 else np.inf),
                          theta_runner_up=g.model.iloc[1] if len(g) > 1 else None,
                          runner_up_gap=float(g.D.iloc[1] - Dd) if len(g) > 1 else np.nan,
                          max_D_admitted=float(g.D.max()))
@@ -103,8 +150,10 @@ def main():
             row[f"D_{st}{str(y)[2:]}"] = sv(st, y, "D_dagger")
         for st in ("CA", "OH", "TX"):
             row[f"gmin_{st}24"] = sv(st, 2024, "gamma_min")
-        row.update(vH21=s[s.year == 2021].v_H.iloc[0], vH24=s[s.year == 2024].v_H.iloc[0],
-                   min_chi_2021=round(c[c.year == 2021].chi_bar.min(), 3),
+        # (2026-11-30: scenario-local v(H), see build_vS_v3.py): v(H) is per scenario, so vH21/vH24 -> vH_<ST><yy>
+        row.update({f"vH_{st}{str(y)[2:]}": float(s[(s.state == st) & (s.year == y)].v_H.iloc[0])
+                    for y in (2021, 2024) for st in ("CA", "OH", "TX")})
+        row.update(                   min_chi_2021=round(c[c.year == 2021].chi_bar.min(), 3),
                    max_mu_out_valid=float(c[c.VALID].mu_out.max()) if c.VALID.any() else None)
         summ.append(row)
     T = pd.DataFrame(summ); T.to_csv(OUT / "sigma_sens_summary.csv", index=False)
@@ -131,7 +180,15 @@ def main():
               "| decision match", int(((bs.decision == bs.flat) | (bs.n_adm == 0)).sum()), "/ 9",
               "| max |D diff|", float((bs.D_dagger - bs.D_dagger_prod).abs().max()),
               "| max |gamma_min diff|", float((bs.gamma_min - bs.gamma_min_prod).abs().max()),
-              "| v_H", bs.v_H.unique().tolist(), "vs", bs.v_H_prod.unique().tolist())
+              "| max |v_H diff|", float((bs.v_H - bs.v_H_prod).abs().max()))
+        # (2026-11-30: scenario-local v(H), see build_vS_v3.py) base v(H) against exp_ii_vS.csv
+        bv = S[S.variant == "base"].merge(vS0, on=["state", "year"], suffixes=("", "_vS"))
+        print("base v(H) vs exp_ii_vS.csv: max |diff|", float((bv.v_H - bv.v_H_vS).abs().max()), "over", len(bv), "scenarios")
+        assert len(bv) == 9 and float((bv.v_H - bv.v_H_vS).abs().max()) < 1e-12
+    if "hfree" in vs:
+        hv = S[S.variant == "hfree"].v_H.abs().max()
+        print("hfree: max |v(H)| =", float(hv), "(H = H0 = 5 at every horizon -> v identically 0)")
+        assert hv < 1e-12
 
 
 if __name__ == "__main__":

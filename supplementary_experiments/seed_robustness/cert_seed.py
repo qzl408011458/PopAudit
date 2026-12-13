@@ -14,9 +14,12 @@ sys.path.insert(0, f"{E}/audits_v3/PAPER_xstate_v3"); from dA_union import D_uni
 ORIG = Path(f"{E}/audits_v3")
 MODELS = ["semapop_vae", "ttvae", "bn", "wgan_zcr", "tabddpm"]
 B0 = 0.30
-# v(H) of the production budget (exp_ii_vH.csv, unweighted ||sigma(H)||_2); gamma_min as in
+# v(H) of the production budget; gamma_min as in
 # build_budget_table_v3.py: (D_dagger/B0 - 1)/v(H) if D_dagger > B0 else 0  (2026-11-24 g1fix rerun)
-VH = pd.read_csv(f"{E}/audits_v3/PAPER_xstate_v3/exp_ii_vH.csv").set_index("year")["v_H"].to_dict()
+# (2026-11-30: scenario-local v(H), see build_vS_v3.py) v(H) = ||sigma(H)||_2/||sigma(H0)||_2 - 1, H0=5,
+# keyed by (state, year) from exp_ii_vS.csv; was the portfolio-mean exp_ii_vH.csv keyed by year.
+VH = {(r.state, int(r.year)): float(r.v_H) for r in
+      pd.read_csv(f"{E}/audits_v3/PAPER_xstate_v3/exp_ii_vS.csv").itertuples()}
 OUT = Path(os.environ.get("SEED_OUT", HERE / "results"))
 
 def rows_for(base, seed):
@@ -51,8 +54,8 @@ def scenario(df):
                       theta_dagger=(v.model.iloc[0] if len(v) else ""), D_dagger=(v.D.iloc[0] if len(v) else np.nan),
                       runner_up=(v.model.iloc[1] if len(v) > 1 else ""), D_runner=(v.D.iloc[1] if len(v) > 1 else np.nan),
                       decision=("Deploy" if len(v) and v.D.iloc[0] <= B0 else "Defer"),
-                      v_H=VH[int(y)],
-                      gamma_min=((v.D.iloc[0] / B0 - 1) / VH[int(y)] if len(v) and v.D.iloc[0] > B0 else (0.0 if len(v) else np.nan))))
+                      v_H=VH[(st, int(y))],
+                      gamma_min=((v.D.iloc[0] / B0 - 1) / VH[(st, int(y))] if len(v) and v.D.iloc[0] > B0 else (0.0 if len(v) else np.nan))))
     return pd.DataFrame(r)
 
 if __name__ == "__main__":

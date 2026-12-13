@@ -24,7 +24,7 @@ finalize) # 3-seed retrain + reference evaluation + K=50 ensemble on seed 42 (th
     $PY -m hpo.finalize --model tabddpm --state $st --gpu $G --reselect-criterion val_srmse --out-tag valsrmse
     $PY -m hpo.finalize --model bn_pgmpy --state $st                  # no search (BDeu, ess 66.6383, <=4 parents, MLE)
   done ;;
-diagnostics) # rows outside the candidate set (App. B, Supplementary S4.1 and Table S12)
+diagnostics) # rows outside the candidate set (App. B, Supplementary S4.1 and Table S11)
   for st in CA TX OH; do
     $PY -m hpo.finalize --model tabddpm --state $st --gpu $G                 # authors' ML-efficacy criterion
     for m in ctgan_defaults tvae_ref_defaults borysov_defaults; do $PY -m hpo.finalize --model $m --state $st --gpu $G; done
@@ -32,7 +32,7 @@ diagnostics) # rows outside the candidate set (App. B, Supplementary S4.1 and Ta
     $PY -m hpo.finalize --model semapop_vae --state $st --gpu $G --cond-mode train --sampling-arm mu --out-tag mu --seeds 42
     $PY -m hpo.finalize --model ttvae --state $st --gpu $G --cond-mode mu --sampling-arm prior --out-tag prior --seeds 42
   done ;;
-budget)   # Supplementary Table S10 inputs (budget_table.csv) from the study databases
+budget)   # Supplementary Table S9 inputs (budget_table.csv) from the study databases
   $PY -m hpo.finalize --budget-table-only ;;
 *) echo "usage: $0 {search|finalize|diagnostics|budget}"; exit 2 ;;
 esac

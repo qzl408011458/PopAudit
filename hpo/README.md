@@ -1,16 +1,16 @@
 # Hyper-parameter search and training
 
 Optuna search, final training and fidelity tables of the nine candidate priors and the diagnostic rows
-(Section 5.3, Appendix B, Supplementary S4.1 and Tables S10-S12). The trainers are in `training/` and the
+(Section 5.3, Appendix B, Supplementary S4.1 and Tables S9-S11). The trainers are in `training/` and the
 models in `model/`; `spaces.py` names the trainer of each model, and `run.py` and `finalize.py` run it as
 `training/<trainer>` with the repository root as working directory.
 
 ```
 bash hpo/run_all.sh search        # Optuna TPE (seed 42), median pruner, selection on the validation split
 bash hpo/run_all.sh finalize      # 3-seed retrain, reference evaluation, K = 50 ensemble on seed 42
-bash hpo/run_all.sh diagnostics   # rows outside the candidate set (App. B, S4.1, Table S12)
-bash hpo/run_all.sh budget        # Table S10 budget table
-python hpo/fidelity_table_tex.py  # Table S11 -> main_experiments/tables/tab_fidelity_v3.tex
+bash hpo/run_all.sh diagnostics   # rows outside the candidate set (App. B, S4.1, Table S11)
+bash hpo/run_all.sh budget        # Table S9 budget table
+python hpo/fidelity_table_tex.py  # Table S10 -> main_experiments/tables/tab_fidelity_v3.tex
 python hpo/fidelity_table.py      # console version of the fidelity table, diagnostic rows included
 ```
 
@@ -28,14 +28,14 @@ obtain the generated ensembles on request, unpack them into `hpo/records/final/`
 | `best/*.json` | best trial per study |
 | `final/<study>/{aggregate.json,seed_runs.json,budget_row.csv}` | selected configuration, 3-seed fidelity, budget row |
 | `final/<study>/<run>_final_s42/metrics.json` | seed-42 run metrics of the BN variants and the as-shipped CTGAN/TVAE rows |
-| `budget_table.csv` | Table S10 (the LaTeX table was typed from it) |
+| `budget_table.csv` | Table S9 (the LaTeX table was typed from it) |
 | `finalize_commands.tsv` | exact trainer argv of every finalize run |
 
 Notes:
 
 - **SemaPop-VAE+ arm.** The audited SemaPop-VAE+ is the M-R arm: `--cond-mode train` resamples
   training-record embeddings. The argparse default of `train_semapop_vae_v2.py` is `--cond-mode mu` (the M-U
-  arm, Table S12 only). `run_all.sh` and `finalize_commands.tsv` pass the audited setting explicitly.
+  arm, Table S11 only). `run_all.sh` and `finalize_commands.tsv` pass the audited setting explicitly.
 - **Finalize settings.** `finalize_commands.tsv` covers all 81 primary prior-state-seed runs and the
   diagnostic rows; `$POPAUDIT_OUT/hpo_v3` there stands for the HPO output root. The commands (and the `cmd`
   field of `best/*.json`) name the trainers as they sat at the authors' repository root; in this release run

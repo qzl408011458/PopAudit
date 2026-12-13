@@ -1,4 +1,4 @@
-"""Projection-and-budget rule: the fourth reduced protocol of Table 4 (tab:baseline-counts) and Supplementary S2.
+"""Projection-and-budget rule: the fourth reduced protocol of Table 5 (tab:baseline-counts) and Supplementary S2.
 
 The rule skips the admission gates. In each state--horizon scenario it takes every candidate prior whose
 Layer-3 projection is feasible, selects the one with the smallest post-projection residual
@@ -7,9 +7,9 @@ re-solved: the main experiment projected all 81 cases, those rejected at Layer 1
 tests (Supplementary S3.3).
 
 For every case the script also records the commute-mode work-from-home residual of the selected realization
-before and after projection, in units of sigma_{a,c}(H) (the saturation of Proposition 4(b)), and the age
+before and after projection, in units of sigma_{a,c}(H) (the saturation at the tolerance in Proposition 4), and the age
 composition of the projected home workers against the realized one (the discrepancy of Supplementary
-Table S5).
+Table S4).
 
 Writes projection_budget_cases.csv (81 rows), projection_budget_scenarios.csv (9 rows) and
 projection_budget_summary.csv; run with

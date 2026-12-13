@@ -1,0 +1,22 @@
+wrote tab_graded_evidence_body.tex (Table 3) and tab_graded_pairs_body.tex (Table E1)
+Layer-1 groups: pass in every state ['TTVAE', 'SemaPop-VAE+', 'BN', 'TabDDPM', 'WGAN-GP-ZCR', 'FlowSyn']; fail in every state ['CTGAN', 'Borysov-VAE', 'TVAE']
+Sec. 4.5, 5.3, Supp. S3.6 (Eq. 33 null, constr): Pr_0(chi_H >= 5) = 0.0036 to 0.0039, i.e. the 99.61th to 99.64th percentile; surprisal of kappa_2 = 8.00 to 8.12 bits
+Supp. S3.6 constrained null: mean 3.04 to 3.07, sd 0.61 to 0.62; components 63 to 70
+Supp. S3.6 independent-normal comparison: mean 3.50 to 3.50, sd 0.66 to 0.67, kappa_2 = 5 at the 97.8th to 98.0th percentile
+saddlepoint vs Monte Carlo (2 million draws), Pr_0(chi_H >= 5), constr: max relative difference 0.024
+Sec. 5.3 tolerances as real training samples: kappa_1,marg = 0.05 at {'CA': 256, 'OH': 242, 'TX': 246} records, kappa_1,dep = 0.10 at {'CA': 328, 'OH': 284, 'TX': 296}
+  (calib_layer1_tolerance_equivalents.csv: marg {'CA': 256, 'OH': 242, 'TX': 246}, dep {'CA': 328, 'OH': 284, 'TX': 296})
+Sec. 5.3 / Table E1 e_g thresholds per state: marg {'CA': '156', 'OH': '165', 'TX': '163'}, dep {'CA': '122', 'OH': '141', 'TX': '135'}; Table 3 averages 161 / 132
+Sec. 6.1 average ratios (Table 3, e_g) of TTVAE: marg 1.3, dep 1.1
+Sec. 6.1 average ratios (Table 3, e_g) of SemaPop-VAE+: marg 2.6, dep 2.4
+Sec. 6.1 average ratios (Table 3, e_g) of BN: marg 2.1, dep 8.3
+Sec. 6.1 average ratios of the other Layer-1-passing priors ['TabDDPM', 'WGAN-GP-ZCR', 'FlowSyn']: 14 to 82
+Sec. 6.1 scenario surprisal of real 2013 data (bits, -log2 p_2^ref): 2018: 0.00 to 0.56; 2021: 12.90 to 41.38; 2024: 4.27 to 6.92
+Sec. 6.1 Ohio TabDDPM: 2018 threshold 8.0, s_2 5.9; 2024 threshold 3.7, s_2 4.2
+Table E1 examples: TabDDPM OH e_g,marg 59 [27, 127]; TTVAE CA e_g,marg 1.4 [0.62, 3.4]
+Sec. 6.2 largest real-data-equivalent size n_tr/e_g = n_eq: 49114 records
+Supp. S5 BN n_eq: marginal 8615 to 47284, dependency 2848 to 7557 records
+Supp. S3.7 chi_H^ref in 2021: CA 10.41, OH 5.93, TX 6.99
+App. A.4 split checks: percentiles of the train/val/train+val discrepancies 0.175 to 0.955
+App. A.4 TTVAE positive control: Monte Carlo p-values against the 1,000 draws at n_tr: 0.140 to 0.658
+App. A.4 censored upper limits of e_g (>400): 8 of 54 intervals

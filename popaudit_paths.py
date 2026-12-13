@@ -56,6 +56,7 @@ _PRODUCTION_LAYOUT = [
     ("/supplementary_experiments/scenario_only_ablation", "/experiments/E_state/audits_v3_referee/review28/a27_ablation"),
     ("/supplementary_experiments/projection_budget_rule", "/experiments/E_state/audits_v3_referee/review30/projection_budget"),
     ("/supplementary_experiments/oracle_2013_reference", "/experiments/E_state/audits_v3_referee/review28/a9_oracle"),
+    ("/supplementary_experiments/hardrule_sensitivity", "/experiments/E_state/audits_v3_referee/review37"),
     ("/supplementary_experiments/household_disjoint", "/experiments/E_state/audits_v3_referee/l1_disjoint"),
     ("/supplementary_experiments/sigma_calibration", "/experiments/E_state/audits_v3_referee/group1/release/check/indep"),
     ("/supplementary_experiments/sigma_sensitivity", "/experiments/E_state/audits_v3_referee/sigma"),

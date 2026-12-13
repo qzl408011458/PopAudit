@@ -8,15 +8,15 @@ created if missing, and an additional (purely additive) statistics dump
 Algorithms, thresholds and formulas are byte-identical to the v2 script.
 
 Two transfer-check figures for the manuscript:
-  (Cor. 1, "Implications for audited marginal functionals")  -> fig_cor1_marginal_transfer
-  (App. B, "Task-aligned joint-summary extension")           -> fig_appB_joint_transfer
+  (Prop. 3, Section 4.6; Supp. S3.5, Fig. S4)            -> fig_prop3_marginal_transfer
+  (Supp. S1, "Task-aligned joint-summary extension", Fig. S1) -> fig_appB_joint_transfer
 
-For each of the valid cells (16 in v3) we take the Layer-3 projected distribution Q* (saved
-cell weights) and the PWGTP-weighted scenario reference, and compute:
+For each of the valid cases (23; n_valid_cells in transfer_stats.json) we take the Layer-3 projected
+distribution Q* (saved cell weights) and the PWGTP-weighted scenario reference, and compute:
   - marginal event-share deviations |E_{Q*}[l] - m*| for WFH / car-commute / zero-car HH /
-    3+ children, bounded (Cor. 1) by the aggregate marginal discrepancy d_A(Q*);
+    3+ children, bounded (Prop. 3) by the aggregate marginal discrepancy d_A(Q*);
   - the JOINT employed-senior share (Age_Group in {65+} AND employed), which is NOT a
-    single-attribute event and is bounded (App. B / Cor. 2) by the joint
+    single-attribute event and is bounded (Supp. S1 / Prop. S1) by the joint
     Age x Employment aggregate discrepancy d_{g_AE}(Q*), while the univariate d_A does not
     control it.
 Honest bounds (no composite C_MA).
@@ -98,7 +98,7 @@ J.to_csv(FIG/"tables"/"tableH_joint_transfer.csv",index=False)
 
 def save(fig,n): fig.savefig(FIG/"png"/f"{n}.png",dpi=150,bbox_inches="tight"); fig.savefig(FIG/"pdf"/f"{n}.pdf",bbox_inches="tight"); plt.close(fig); print("wrote",n)
 
-# ---------- FIG Cor 1: marginal transfer ----------
+# ---------- FIG Prop 3: marginal transfer ----------
 # 2026-11-23 revision: legend names follow the manuscript wording (internal keys unchanged,
 # so tableG / transfer_stats.json keys are unaffected); axis labels say "deviation"/"bound".
 FUN_LABEL={"WFH share":"work-from-home share","car-commute share":"car-commute share",
@@ -115,7 +115,7 @@ ax.set_xlim(0,mx); ax.set_ylim(0,mx)
 npass=int((M.delta<=M.d_A).sum())
 ax.legend(fontsize=8,loc="lower right"); ax.set_aspect("equal")
 for sp in ["top","right"]: ax.spines[sp].set_visible(False)
-save(fig,"fig_cor1_marginal_transfer")
+save(fig,"fig_prop3_marginal_transfer")
 
 # ---------- FIG App B: joint transfer + why marginals don't control it ----------
 def draw_joint(dcol, senlabel, outname):

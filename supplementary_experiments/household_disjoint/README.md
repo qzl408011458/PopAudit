@@ -1,7 +1,7 @@
 # Layer 1 against household-disjoint, IPW and placebo references (Supplementary S4.1)
 
 Supplementary S4.1 states that removing the test records that share a source household with the
-training split "would not give a valid reference, because it selectively discards large households,
+training split "would not give a valid reference sample, because it selectively discards large households,
 which carry many resampled records". This folder holds the analysis behind that sentence. No prior was
 retrained; only the Layer-1 reference was swapped.
 
@@ -21,7 +21,7 @@ persons and households with the training split. Does the Layer-1 verdict depend 
 | 4 runs | variants `hhdisjoint_trainval`, `hhdisjoint_train`, `hhdisjoint_trainval_ipw`, `placebo_s1`, `placebo_s2` (27 pairs each) | `runs/<variant>/` |
 | 5 compare | `code/compare.py` (gate = `decision_certificate_xstate_v3.layer1_test`, imported), `code/oracle_l1.py`, `code/overlap_contrast.py` | `results/l1_disjoint_compare.csv`, `l1_marginal_attr_compare.csv`, `l1_real_yardsticks.csv`, `overlap_contrast.csv` |
 | 5' compare (current) | `code/compare_l1_disjoint_g1fix.py` (= `compare.py` with D on the category union) | `corrected/results/` (certificates, `l1_disjoint_headline.csv`), `corrected/compare_g1fix.log` |
-| 6 fidelity | `code/fidelity_disjoint.py` (`hpo/finalize.reference_metrics_for` with only the reference swapped; all 13 rows of Table S11 x 3 seeds) | `results/fidelity_per_seed.csv`, `fidelity_disjoint_compare.csv`, `fidelity_oracle_floor.csv` |
+| 6 fidelity | `code/fidelity_disjoint.py` (`hpo/finalize.reference_metrics_for` with only the reference swapped; all 13 rows of Table S10 x 3 seeds) | `results/fidelity_per_seed.csv`, `fidelity_disjoint_compare.csv`, `fidelity_oracle_floor.csv` |
 
 The reference files under `refs/<ST>/` and the run folders under `runs/` are record-level or large and
 are not shipped (available on request); the summaries are. The first comparison was made before the
@@ -61,10 +61,10 @@ the same verdicts.
   reference stays shifted (the real test split scores marg 0.035 / dep 0.079 against it). Taken at face
   value, the valid count would drop from 23 to 21; none of the flipped pairs is a selected prior, so the
   selected priors and the deployment decisions are unchanged.
-- **Fidelity (Table S11).** Recomputation against the shipped reference reproduces all 117 stored values.
+- **Fidelity (Table S10).** Recomputation against the shipped reference reproduces all 117 stored values.
   Against (a), the good priors' SRMSE rises roughly 3-10x, as does that of a real 10k test-split sample
-  (`results/fidelity_oracle_floor.csv`: column `srmse_1_orig` is the oracle floor of the Table S11
-  caption, 0.015 to 0.030 across draws, mean about 0.022).
+  (`results/fidelity_oracle_floor.csv`: column `srmse_1_orig` is the real-sample SRMSE quoted in
+  Supplementary S4.1 and S5, 0.015 to 0.030 across draws, mean about 0.022).
 
 ## Caveats
 

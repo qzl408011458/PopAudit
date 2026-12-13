@@ -58,7 +58,7 @@ for st in CA OH TX; do $PY data_prep/pums_states/$st/run_emb_$st.py --device cud
 #    The released configs/ already hold the output; re-running reproduces them byte for byte.
 $PY utils/freeze_eval_config_v3.py
 
-# 8. Persona prior for the DIAGNOSTIC prior-sampled SemaPop-VAE+ arm (M-U, Supplementary Table S12 only;
+# 8. Persona prior for the DIAGNOSTIC prior-sampled SemaPop-VAE+ arm (M-U, Supplementary Table S11 only;
 #    the audited M-R arm resamples training-record embeddings).  Arguments reconstructed from the stored
 #    prior metadata (selected: K = 64, full covariance).
 for st in CA OH TX; do

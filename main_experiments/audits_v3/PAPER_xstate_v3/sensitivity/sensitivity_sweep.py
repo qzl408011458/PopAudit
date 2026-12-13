@@ -4,7 +4,7 @@ Sensitivity sweep (v3 / v3 protocol, 2026-09-02) — alpha x kappa_1_support x k
 Port of main_experiments/audits/PAPER_xstate/sensitivity/sensitivity_sweep.py to the
 audits_v3 outputs (9 uniform model tags x 3 states x 3 horizons = 81 cells, K=50).
 Re-evaluates the layered-test verdicts under each parameter combo; audit outputs are
-reused, only the test cutoffs change.  Grid (manuscript sec 4 / 6.4 / App. D.5):
+reused, only the test cutoffs change.  Grid (manuscript Sec. 5.4 E4, Sec. 6.4, Supp. S3.6):
     alpha in {0.01, 0.05, 0.10} x kappa_1_supp in {0.20,...,0.40} x kappa_2 in {2, 5, 10, 20}
 Fixed: kappa_1_marg=0.05, kappa_1_dep=0.10, kappa_1_inv=0.005, tau_a=1.0, B0=0.30.
 

@@ -26,7 +26,7 @@ audit outputs and the hyper-parameter search records.
 | `configs/` | frozen evaluation protocol |
 | [`data_prep/`](data_prep/README.md) | download, processing, state slices, splits, personas and embeddings |
 | [`hpo/`](hpo/README.md) | hyper-parameter search, final training, fidelity tables; `hpo/records/` holds the search records |
-| [`main_experiments/`](main_experiments/README.md) | audit drivers, certificate, per-case outputs, and the scripts and outputs of every main-text table and figure |
+| [`main_experiments/`](main_experiments/README.md) | audit drivers, certificate, per-case outputs, graded evidence against real 2013 data, and the scripts and outputs of the main-text tables and figures |
 | [`supplementary_experiments/`](supplementary_experiments/README.md) | one folder per Supplementary analysis, scripts next to their results |
 | `RELEASE_MANIFEST.tsv` | every file with its md5, role and the manuscript items it supports |
 
@@ -49,8 +49,8 @@ the import mechanism is described in `popaudit_paths.py`. Other scripts below th
 `utils.*` or `hpo.*` add the root to `sys.path` themselves or need `PYTHONPATH=$POPAUDIT_ROOT`.
 
 **From the shipped outputs** (no large inputs needed), regenerate the certificate, the Sec. 6.1 counts, Figures 1
-and 4, the sensitivity analyses, the headline numbers and the Supplementary tables that work from
-released CSVs:
+and 4, the scale growth v(H) of Eq. (43), the sensitivity analyses, the graded evidence of Sec. 4.5 (Tables 3 and
+E1), the headline numbers and the Supplementary tables that work from released CSVs:
 
 ```
 bash main_experiments/audits_v3/regen_from_release.sh   # all of the above; logs in main_experiments/audits_v3/regen_logs_release/
@@ -60,8 +60,9 @@ python main_experiments/audits_v3/PAPER_xstate_v3/headline_numbers.py    # headl
 
 **Full pipeline**: data chain (`bash data_prep/run_data_chain.sh`), search and training
 (`bash hpo/run_all.sh search`, then `finalize`), the 81-case audit (`python main_experiments/run_audit_v3.py`),
-then all main-text artifacts (`bash main_experiments/audits_v3/regen_after_g1fix.sh`). The folder READMEs
-give the steps, their order and the inputs each one needs.
+then the main-text artifacts (`bash main_experiments/audits_v3/regen_after_g1fix.sh`; v(H) of Eq. (43), Figure 4,
+the graded evidence of Sec. 4.5 and the headline numbers run outside this driver, see `main_experiments/README.md`).
+The folder READMEs give the steps, their order and the inputs each one needs.
 
 ## Large inputs available on request
 

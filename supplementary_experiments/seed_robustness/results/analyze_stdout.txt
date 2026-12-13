@@ -95,32 +95,32 @@ state       model  year  n  chi_mean  chi_min  chi_max  cut_min  cut_max  inv_mi
 Scenario decisions by seed:
  seed state  year  n_adm                              admitted theta_dagger  D_dagger   runner_up  D_runner decision    v_H  gamma_min
    42    CA  2018      4          semapop_vae,ttvae,bn,tabddpm  semapop_vae    0.2336       ttvae    0.2337   Deploy 0.0000     0.0000
-   42    CA  2021      0                                   NaN          NaN       NaN         NaN       NaN    Defer 0.4167        NaN
-   42    CA  2024      4          semapop_vae,ttvae,bn,tabddpm  semapop_vae    0.3207       ttvae    0.3242    Defer 0.8207     0.0839
+   42    CA  2021      0                                   NaN          NaN       NaN         NaN       NaN    Defer 0.4408        NaN
+   42    CA  2024      4          semapop_vae,ttvae,bn,tabddpm  semapop_vae    0.3207       ttvae    0.3242    Defer 0.8729     0.0789
    42    OH  2018      5 semapop_vae,ttvae,bn,tabddpm,wgan_zcr  semapop_vae    0.1471       ttvae    0.1556   Deploy 0.0000     0.0000
-   42    OH  2021      0                                   NaN          NaN       NaN         NaN       NaN    Defer 0.4167        NaN
-   42    OH  2024      3                  semapop_vae,ttvae,bn  semapop_vae    0.2133       ttvae    0.2233   Deploy 0.8207     0.0000
+   42    OH  2021      0                                   NaN          NaN       NaN         NaN       NaN    Defer 0.4031        NaN
+   42    OH  2024      3                  semapop_vae,ttvae,bn  semapop_vae    0.2133       ttvae    0.2233   Deploy 0.7944     0.0000
    42    TX  2018      4          ttvae,semapop_vae,bn,tabddpm        ttvae    0.1423 semapop_vae    0.1431   Deploy 0.0000     0.0000
-   42    TX  2021      0                                   NaN          NaN       NaN         NaN       NaN    Defer 0.4167        NaN
-   42    TX  2024      3                  semapop_vae,ttvae,bn  semapop_vae    0.2375       ttvae    0.2431   Deploy 0.8207     0.0000
+   42    TX  2021      0                                   NaN          NaN       NaN         NaN       NaN    Defer 0.3882        NaN
+   42    TX  2024      3                  semapop_vae,ttvae,bn  semapop_vae    0.2375       ttvae    0.2431   Deploy 0.7677     0.0000
   142    CA  2018      4          ttvae,bn,semapop_vae,tabddpm        ttvae    0.2337          bn    0.2370   Deploy 0.0000     0.0000
-  142    CA  2021      0                                   NaN          NaN       NaN         NaN       NaN    Defer 0.4167        NaN
-  142    CA  2024      4          ttvae,bn,semapop_vae,tabddpm        ttvae    0.3239          bn    0.3319    Defer 0.8207     0.0970
+  142    CA  2021      0                                   NaN          NaN       NaN         NaN       NaN    Defer 0.4408        NaN
+  142    CA  2024      4          ttvae,bn,semapop_vae,tabddpm        ttvae    0.3239          bn    0.3319    Defer 0.8729     0.0912
   142    OH  2018      3                  ttvae,bn,semapop_vae        ttvae    0.1556          bn    0.1621   Deploy 0.0000     0.0000
-  142    OH  2021      0                                   NaN          NaN       NaN         NaN       NaN    Defer 0.4167        NaN
-  142    OH  2024      3                  ttvae,bn,semapop_vae        ttvae    0.2233          bn    0.2310   Deploy 0.8207     0.0000
+  142    OH  2021      0                                   NaN          NaN       NaN         NaN       NaN    Defer 0.4031        NaN
+  142    OH  2024      3                  ttvae,bn,semapop_vae        ttvae    0.2233          bn    0.2310   Deploy 0.7944     0.0000
   142    TX  2018      4          ttvae,semapop_vae,bn,tabddpm        ttvae    0.1423 semapop_vae    0.1491   Deploy 0.0000     0.0000
-  142    TX  2021      0                                   NaN          NaN       NaN         NaN       NaN    Defer 0.4167        NaN
-  142    TX  2024      4          semapop_vae,ttvae,bn,tabddpm  semapop_vae    0.2414       ttvae    0.2430   Deploy 0.8207     0.0000
+  142    TX  2021      0                                   NaN          NaN       NaN         NaN       NaN    Defer 0.3882        NaN
+  142    TX  2024      4          semapop_vae,ttvae,bn,tabddpm  semapop_vae    0.2414       ttvae    0.2430   Deploy 0.7677     0.0000
   242    CA  2018      4          semapop_vae,ttvae,bn,tabddpm  semapop_vae    0.2294       ttvae    0.2359   Deploy 0.0000     0.0000
-  242    CA  2021      0                                   NaN          NaN       NaN         NaN       NaN    Defer 0.4167        NaN
-  242    CA  2024      4          semapop_vae,ttvae,tabddpm,bn  semapop_vae    0.3257       ttvae    0.3263    Defer 0.8207     0.1043
+  242    CA  2021      0                                   NaN          NaN       NaN         NaN       NaN    Defer 0.4408        NaN
+  242    CA  2024      4          semapop_vae,ttvae,tabddpm,bn  semapop_vae    0.3257       ttvae    0.3263    Defer 0.8729     0.0980
   242    OH  2018      3                  semapop_vae,ttvae,bn  semapop_vae    0.1501       ttvae    0.1556   Deploy 0.0000     0.0000
-  242    OH  2021      0                                   NaN          NaN       NaN         NaN       NaN    Defer 0.4167        NaN
-  242    OH  2024      3                  semapop_vae,ttvae,bn  semapop_vae    0.2211       ttvae    0.2233   Deploy 0.8207     0.0000
+  242    OH  2021      0                                   NaN          NaN       NaN         NaN       NaN    Defer 0.4031        NaN
+  242    OH  2024      3                  semapop_vae,ttvae,bn  semapop_vae    0.2211       ttvae    0.2233   Deploy 0.7944     0.0000
   242    TX  2018      4          ttvae,bn,semapop_vae,tabddpm        ttvae    0.1422          bn    0.1514   Deploy 0.0000     0.0000
-  242    TX  2021      0                                   NaN          NaN       NaN         NaN       NaN    Defer 0.4167        NaN
-  242    TX  2024      4          ttvae,bn,semapop_vae,tabddpm        ttvae    0.2431          bn    0.2481   Deploy 0.8207     0.0000
+  242    TX  2021      0                                   NaN          NaN       NaN         NaN       NaN    Defer 0.3882        NaN
+  242    TX  2024      4          ttvae,bn,semapop_vae,tabddpm        ttvae    0.2431          bn    0.2481   Deploy 0.7677     0.0000
 
 smallest |D_dagger - B0|:
  seed state  year theta_dagger  D_dagger  gap_B0

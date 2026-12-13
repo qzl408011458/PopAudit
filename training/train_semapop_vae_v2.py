@@ -18,7 +18,7 @@ ONE DELIBERATE DEPARTURE from the published trainer: sampling-time conditions.  
 ITSC code draws conditions from the TRAINING embeddings.  The argparse default here is
 --cond-mode mu (GMM persona prior, the M-U arm).  NOTE: the arm audited in the paper
 (SemaPop-VAE+, M-R) passes --cond-mode train, i.e. the published behaviour; M-U is the
-diagnostic row of Supplementary Table S12 (see hpo/finalize.py --sampling-arm).
+diagnostic row of Supplementary Table S11 (see hpo/finalize.py --sampling-arm).
 """
 from __future__ import annotations
 import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1])); import popaudit_paths as _PA  # release bootstrap: repository root first on sys.path (see popaudit_paths.py)

@@ -1,0 +1,39 @@
+violations in the 2013 splits and scenario references (all must be zero): 0
+max |recomputed - certificate| invalid mass under the seven rules: 5.00e-07
+                               rule_set                         priors_passing_layer1  valid_cases  selected_priors_changed  decisions_changed  n_deployed
+                     R7 (main analysis) bn flowsyn semapop_vae tabddpm ttvae wgan_zcr           23                        0                  0           5
+                              R7 + JWTR          bn flowsyn semapop_vae tabddpm ttvae           21                        0                  0           5
+                       R7 + ESRm + JWTR                             semapop_vae ttvae           12                        0                  0           5
+                               R7 + ESR                                         ttvae            6                        5                  0           5
+                       R7 + ESRm + SCHm                                         ttvae            6                        5                  0           5
+                  R7 + ESR + SCH + JWTR                                         ttvae            6                        5                  0           5
+R7 + ESR (aged 16+ coded under 16 only)                                 flowsyn ttvae            6                        5                  0           5
+rule_set           R7 (main analysis)  R7 + ESR  R7 + ESR (aged 16+ coded under 16 only)  R7 + ESR + SCH + JWTR  R7 + ESRm + JWTR  R7 + ESRm + SCHm  R7 + JWTR
+model       state                                                                                                                                             
+bn          CA                 0.0001    0.0207                                   0.0104                 0.0528            0.0053            0.0107     0.0001
+            OH                 0.0031    0.0252                                   0.0142                 0.0523            0.0087            0.0132     0.0031
+            TX                 0.0001    0.0216                                   0.0109                 0.0561            0.0055            0.0112     0.0001
+borysov     CA                 0.0080    0.0359                                   0.0234                 0.0482            0.0360            0.0357     0.0129
+            OH                 0.0318    0.1012                                   0.0753                 0.1233            0.1053            0.0977     0.0480
+            TX                 0.0292    0.0964                                   0.0772                 0.1214            0.1030            0.0977     0.0463
+ctgan       CA                 0.0119    0.0596                                   0.0347                 0.0969            0.0543            0.0507     0.0245
+            OH                 0.0126    0.0614                                   0.0394                 0.0970            0.0518            0.0495     0.0249
+            TX                 0.0161    0.0675                                   0.0414                 0.1059            0.0592            0.0550     0.0297
+flowsyn     CA                 0.0028    0.0303                                   0.0045                 0.0341            0.0055            0.0052     0.0032
+            OH                 0.0007    0.0195                                   0.0180                 0.0268            0.0062            0.0081     0.0007
+            TX                 0.0038    0.0338                                   0.0043                 0.0433            0.0055            0.0055     0.0039
+semapop_vae CA                 0.0001    0.0173                                   0.0068                 0.0395            0.0030            0.0086     0.0004
+            OH                 0.0004    0.0187                                   0.0084                 0.0391            0.0040            0.0091     0.0009
+            TX                 0.0002    0.0174                                   0.0066                 0.0410            0.0027            0.0079     0.0004
+tabddpm     CA                 0.0005    0.0219                                   0.0087                 0.0427            0.0070            0.0130     0.0005
+            OH                 0.0048    0.0345                                   0.0144                 0.0530            0.0234            0.0235     0.0104
+            TX                 0.0012    0.0259                                   0.0090                 0.0467            0.0102            0.0157     0.0017
+ttvae       CA                 0.0000    0.0000                                   0.0000                 0.0000            0.0000            0.0000     0.0000
+            OH                 0.0000    0.0000                                   0.0000                 0.0000            0.0000            0.0000     0.0000
+            TX                 0.0000    0.0000                                   0.0000                 0.0000            0.0000            0.0000     0.0000
+tvae        CA                 0.0120    0.0663                                   0.0295                 0.0917            0.0430            0.0572     0.0154
+            OH                 0.0103    0.0702                                   0.0428                 0.0917            0.0466            0.0494     0.0103
+            TX                 0.0108    0.0932                                   0.0339                 0.1315            0.0688            0.0893     0.0146
+wgan_zcr    CA                 0.0005    0.0356                                   0.0158                 0.0815            0.0330            0.0379     0.0149
+            OH                 0.0008    0.0383                                   0.0181                 0.0921            0.0434            0.0399     0.0256
+            TX                 0.0015    0.0418                                   0.0184                 0.0979            0.0419            0.0493     0.0206
