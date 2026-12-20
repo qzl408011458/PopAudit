@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or the released audit outputs, please cite the accompanying paper."
-title: "PopAudit: Auditing Generative Population Priors for Scenario-Constrained Transportation Simulation under Distributional Shift"
+title: "PopAudit: Scenario-Readiness Auditing of Generative Population Priors under Distributional Shift"
 type: software
 license: MIT
 repository-code: "https://github.com/qzl408011458/PopAudit"

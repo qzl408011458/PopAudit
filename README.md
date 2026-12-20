@@ -2,7 +2,7 @@
 
 Code and audit outputs for the paper
 
-> **Auditing Generative Population Priors for Scenario-Constrained Transportation Simulation under Distributional Shift**
+> **Scenario-Readiness Auditing of Generative Population Priors under Distributional Shift**
 
 The paper asks whether a generative population prior trained on base-year data can serve as the base
 population of a static scenario projection. It proposes a three-layer scenario-readiness audit: Layer 1
